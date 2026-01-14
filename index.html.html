@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FluxoPay - Conversão Inteligente de Stablecoins</title>
+  <meta name="description" content="Converta USDT em BRL com precisão e eficiência. Tecnologia premium para profissionais que valorizam simplicidade.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.02em;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    body {
+      background: #F8F7F4;
+      color: #1A1A1A;
+    }
+    
+    .bg-champagne {
+      background: #F8F7F4;
+    }
+    
+    .bg-darker {
+      background: #F0EDE8;
+    }
+    
+    .text-primary {
+      color: #1A1A1A;
+    }
+    
+    .text-secondary {
+      color: #6B6B6B;
+    }
+    
+    .border-elegant {
+      border-color: #E5E3DE;
+    }
+    
+    .glass-light {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    
+    .glass-light:hover {
+      background: rgba(255, 255, 255, 0.8);
+      border-color: rgba(0, 0, 0, 0.12);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .btn-primary {
+      background: #1A1A1A;
+      color: #F8F7F4;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      background: #000000;
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+    
+    .btn-secondary {
+      border: 1px solid #E5E3DE;
+      color: #1A1A1A;
+      font-weight: 500;
+      background: transparent;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+      background: #FFFFFF;
+      border-color: #1A1A1A;
+    }
+    
+    .accent-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #1A1A1A, transparent);
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.8s ease-in;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .slide-up {
+      animation: slideUp 0.6s ease-out;
+    }
+    
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    ::selection {
+      background: #1A1A1A;
+      color: #F8F7F4;
+    }
+    
+    .stat-card {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #1A1A1A;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.6s ease;
+    }
+    
+    .stat-card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .nav-blur {
+      background: rgba(248, 247, 244, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    
+    /* Logo A1 - Exchange Arrows */
+    .logo-symbol {
+      width: 32px;
+      height: 32px;
+      background: #1A1A1A;
+      position: relative;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    
+    .logo-symbol::before,
+    .logo-symbol::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 0;
+    }
+    
+    .logo-symbol::before {
+      top: 28%;
+      right: 22%;
+      border-left: 9px solid white;
+      border-top: 4.5px solid transparent;
+      border-bottom: 4.5px solid transparent;
+    }
+    
+    .logo-symbol::after {
+      bottom: 28%;
+      left: 22%;
+      border-right: 9px solid white;
+      border-top: 4.5px solid transparent;
+      border-bottom: 4.5px solid transparent;
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Header Clean com Logo A1 -->
+  <nav class="fixed w-full top-0 z-50 nav-blur">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <div class="flex items-center space-x-3">
+          <div class="logo-symbol"></div>
+          <span class="text-xl font-medium tracking-tight text-primary">FluxoPay</span>
+        </div>
+        <div class="hidden md:flex items-center space-x-10">
+          <a href="#solucao" class="text-sm font-light text-secondary hover:text-primary transition">Solução</a>
+          <a href="#tecnologia" class="text-sm font-light text-secondary hover:text-primary transition">Tecnologia</a>
+          <a href="https://fluxopay-prod.vercel.app/login" class="px-6 py-2.5 btn-primary rounded-full text-sm">
+            Acessar Beta
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Clean -->
+  <section class="min-h-screen flex items-center justify-center pt-20 px-6">
+    <div class="max-w-7xl mx-auto w-full">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="fade-in">
+          <div class="inline-block mb-8 px-4 py-1.5 glass-light rounded-full">
+            <span class="text-xs font-medium text-primary tracking-wide">BETA EXCLUSIVA</span>
+          </div>
+          <h1 class="text-5xl lg:text-7xl font-light mb-6 leading-[1.1] tracking-tight text-primary">
+            Conversão<br/>
+            <span class="font-medium">Inteligente</span><br/>
+            de Stablecoins
+          </h1>
+          <p class="text-xl text-secondary font-light mb-10 leading-relaxed max-w-xl">
+            USDT para BRL via PIX. Tecnologia que simplifica, velocidade que impressiona, precisão que você merece.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#acesso" class="px-8 py-4 btn-primary rounded-full text-center">
+              Solicitar Acesso
+            </a>
+            <a href="https://fluxopay-prod.vercel.app/login" class="px-8 py-4 btn-secondary rounded-full text-center">
+              Ver Demonstração
+            </a>
+          </div>
+          
+          <!-- Mini Stats -->
+          <div class="mt-16 flex gap-12">
+            <div>
+              <div class="text-3xl font-light text-primary mb-1">&lt;5min</div>
+              <div class="text-xs text-secondary uppercase tracking-wider">Processamento</div>
+            </div>
+            <div>
+              <div class="text-3xl font-light text-primary mb-1">1%</div>
+              <div class="text-xs text-secondary uppercase tracking-wider">Taxa Total</div>
+            </div>
+            <div>
+              <div class="text-3xl font-light text-primary mb-1">24/7</div>
+              <div class="text-xs text-secondary uppercase tracking-wider">Operacional</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Dashboard Preview -->
+        <div class="slide-up hidden lg:block">
+          <div class="glass-light rounded-3xl p-8 shadow-2xl">
+            <div class="flex items-center justify-between mb-8">
+              <div class="text-xs text-secondary uppercase tracking-wider">Conversão</div>
+              <div class="px-3 py-1 bg-darker rounded-full text-xs">Simulação</div>
+            </div>
+            
+            <div class="space-y-6">
+              <div>
+                <div class="text-xs text-secondary mb-3 uppercase tracking-wider">Você Envia</div>
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-cente text-xs font-medium">
+                    USDT
+                  </div>
+                  <div>
+                    <div class="text-3xl font-light text-primary">100.00</div>
+                    <div class="text-xs text-secondary">Polygon Network</div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="h-px bg-darker my-6"></div>
+              
+              <div class="space-y-3 text-sm">
+                <div class="flex justify-between">
+                  <span class="text-secondary">Cotação USDT/BRL</span>
+                  <span class="font-medium text-primary">R$ 5,40</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-secondary">Taxa de serviço (1%)</span>
+                  <span class="font-medium text-primary">R$ 5,40</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-secondary">Taxa de rede</span>
+                  <span class="font-medium text-primary">~$0.01</span>
+                </div>
+              </div>
+              
+              <div class="h-px bg-darker my-6"></div>
+              
+              <div>
+                <div class="text-xs text-secondary mb-3 uppercase tracking-wider">Você Recebe</div>
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white text-xs font-medium">
+                    PIX
+                  </div>
+                  <div>
+                    <div class="text-3xl font-light text-primary">R$ 529,20</div>
+                    <div class="text-xs text-secondary">Processamento: ~5 minutos</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Como Funciona -->
+  <section id="solucao" class="py-32 px-6 bg-darker">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-20">
+        <span class="text-xs text-secondary uppercase tracking-widest font-medium">O PROCESSO</span>
+        <h2 class="text-4xl lg:text-5xl font-light mt-4 mb-4 text-primary">Três Etapas</h2>
+        <p class="text-xl text-secondary font-light">Simplicidade absoluta em cada interação</p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="glass-light rounded-2xl p-10 stat-card">
+          <div class="text-6xl font-light text-primary mb-6 opacity-20">01</div>
+          <h3 class="text-xl font-medium mb-4 text-primary">Defina</h3>
+          <p class="text-secondary font-light leading-relaxed">
+            Informe o valor em USDT e sua chave PIX. Cotação em tempo real, sem surpresas.
+          </p>
+        </div>
+        
+        <div class="glass-light rounded-2xl p-10 stat-card">
+          <div class="text-6xl font-light text-primary mb-6 opacity-20">02</div>
+          <h3 class="text-xl font-medium mb-4 text-primary">Transfira</h3>
+          <p class="text-secondary font-light leading-relaxed">
+            Envie USDT para o endereço gerado. Detecção automática em minutos.
+          </p>
+        </div>
+        
+        <div class="glass-light rounded-2xl p-10 stat-card">
+          <div class="text-6xl font-light text-primary mb-6 opacity-20">03</div>
+          <h3 class="text-xl font-medium mb-4 text-primary">Receba</h3>
+          <p class="text-secondary font-light leading-relaxed">
+            PIX processado instantaneamente. Conversão completa, resultado garantido.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tecnologia -->
+  <section id="tecnologia" class="py-32 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-20 items-center">
+        <div>
+          <span class="text-xs text-secondary uppercase tracking-widest font-medium">INFRAESTRUTURA</span>
+          <h2 class="text-4xl lg:text-5xl font-light mt-4 mb-8 text-primary">Tecnologia de<br/>Nível Institucional</h2>
+          
+          <div class="space-y-8">
+            <div class="flex gap-6">
+              <div class="w-12 h-12 bg-primary rounded flex items-center justify-center flex-shrink-0 mt-1">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-medium mb-2 text-primary">Velocidade Extrema</h3>
+                <p class="text-secondary font-light leading-relaxed">
+                  Processamento em menos de 5 minutos. Infraestrutura otimizada para alta performance.
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex gap-6">
+              <div class="w-12 h-12 bg-primary rounded flex items-center justify-center flex-shrink-0 mt-1">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-medium mb-2 text-primary">Segurança Multi-Camada</h3>
+                <p class="text-secondary font-light leading-relaxed">
+                  Carteiras multi-signature, criptografia de ponta a ponta, auditoria contínua.
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex gap-6">
+              <div class="w-12 h-12 bg-primary rounded flex items-center justify-center flex-shrink-0 mt-1">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-medium mb-2 text-primary">Transparência Total</h3>
+                <p class="text-secondary font-light leading-relaxed">
+                  Rastreie cada etapa em tempo real. Dashboard completo, dados precisos.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="glass-light rounded-2xl p-12">
+          <div class="text-center">
+            <div class="text-7xl font-light text-primary mb-6">100%</div>
+            <div class="text-xl font-medium text-primary mb-4">Automatizado</div>
+            <p class="text-secondary font-light leading-relaxed mb-8">
+              Zero intervenção manual. Tecnologia que trabalha enquanto você foca no que importa.
+            </p>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+              <div class="bg-darker rounded-lg p-4">
+                <div class="text-2xl font-light text-primary mb-1">99.9%</div>
+                <div class="text-xs text-secondary">Uptime</div>
+              </div>
+              <div class="bg-darker rounded-lg p-4">
+                <div class="text-2xl font-light text-primary mb-1">&lt;2min</div>
+                <div class="text-xs text-secondary">Detecção</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Clean -->
+  <section class="py-32 px-6 bg-darker">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-xs text-secondary uppercase tracking-widest font-medium">ACESSO LIMITADO</span>
+        <h2 class="text-4xl lg:text-5xl font-light mt-4 mb-4 text-primary">Beta Exclusiva</h2>
+        <p class="text-xl text-secondary font-light">10 vagas para usuários selecionados</p>
+      </div>
+      
+      <div class="glass-light rounded-3xl overflow-hidden">
+        <div class="bg-primary p-12 text-center">
+          <div class="text-sm font-medium uppercase tracking-widest mb-4 opacity-80">OFERTA INAUGURAL</div>
+          <div class="text-6xl font-light mb-2">0%</div>
+          <p class="font-light">Taxa zero nos primeiros 10 clientes beta</p>
+        </div>
+        
+        <div class="p-12">
+          <div class="space-y-6 mb-12">
+            <div class="flex items-start gap-4">
+              <div class="w-5 h-5 bg-primary rounded-sm flex-shrink-0 mt-1"></div>
+              <span class="text-secondary font-light">Conversões ilimitadas durante o período beta</span>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-5 h-5 bg-primary rounded-sm flex-shrink-0 mt-1"></div>
+              <span class="text-secondary font-light">Suporte prioritário via email e chat</span>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-5 h-5 bg-primary rounded-sm flex-shrink-0 mt-1"></div>
+              <span class="text-secondary font-light">Acesso antecipado a novos recursos e features</span>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-5 h-5 bg-primary rounded-sm flex-shrink-0 mt-1"></div>
+              <span class="text-secondary font-light">Dashboard premium com analytics avançado</span>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-5 h-5 bg-primary rounded-sm flex-shrink-0 mt-1"></div>
+              <span class="text-secondary font-light">API para integração (em breve)</span>
+            </div>
+          </div>
+          
+          <!-- <div class="text-center text-sm text-secondary font-light mb-8 pb-8 border-b border-elegant">
+            Após os primeiros R$ 1.000: taxa de apenas 1% por conversão
+          </div> -->
+          
+          <a href="#acesso" class="block w-full px-10 py-4 btn-primary rounded-full text-center">
+            Solicitar Convite Beta
+          </a>
+        </div>
+      </div>
+      
+      <div class="text-center mt-12">
+        <div class="inline-flex items-center gap-3 glass-light px-6 py-3 rounded-full">
+          <div class="w-2 h-2 rounded-full bg-green-600 animate-pulse"></div>
+          <span class="text-sm font-light text-secondary" id="vagas">10 vagas disponíveis</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section id="acesso" class="py-32 px-6">
+    <div class="max-w-2xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-xs text-secondary uppercase tracking-widest font-medium">CADASTRO</span>
+        <h2 class="text-4xl lg:text-5xl font-light mt-4 mb-4 text-primary">Solicite seu Acesso</h2>
+        <p class="text-xl text-secondary font-light">
+          Preencha suas informações. Responderemos em até 24 horas.
+        </p>
+      </div>
+      
+      <form id="betaForm" class="glass-light rounded-3xl p-12">
+        <div class="space-y-8">
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-3 uppercase tracking-wider">Nome Completo</label>
+            <input 
+              type="text" 
+              name="name"
+              required
+              class="w-full bg-transparent border-b border-elegant py-4 text-primary font-light focus:outline-none focus:border-primary transition placeholder-secondary/40"
+              placeholder="Seu nome"
+            >
+          </div>
+          
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-3 uppercase tracking-wider">Email Profissional</label>
+            <input 
+              type="email" 
+              name="email"
+              required
+              class="w-full bg-transparent border-b border-elegant py-4 text-primary font-light focus:outline-none focus:border-primary transition placeholder-secondary/40"
+              placeholder="seu@email.com"
+            >
+          </div>
+          
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-3 uppercase tracking-wider">Perfil</label>
+            <select 
+              name="profile"
+              required
+              class="w-full bg-transparent border-b border-elegant py-4 text-primary font-light focus:outline-none focus:border-primary transition"
+            >
+              <option value="" class="bg-white">Selecione seu perfil</option>
+              <option value="freelancer" class="bg-white">Freelancer Internacional</option>
+              <option value="trader" class="bg-white">Trader / Investidor</option>
+              <option value="business" class="bg-white">Empresário / Fundador</option>
+              <option value="remote" class="bg-white">Profissional Remoto</option>
+              <option value="other" class="bg-white">Outro</option>
+            </select>
+          </div>
+          
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-3 uppercase tracking-wider">Volume Mensal</label>
+            <select 
+              name="volume"
+              required
+              class="w-full bg-transparent border-b border-elegant py-4 text-primary font-light focus:outline-none focus:border-primary transition"
+            >
+              <option value="" class="bg-white">Selecione o volume estimado</option>
+              <option value="<5k" class="bg-white">Até R$ 5.000</option>
+              <option value="5-20k" class="bg-white">R$ 5.000 - R$ 20.000</option>
+              <option value="20-50k" class="bg-white">R$ 20.000 - R$ 50.000</option>
+              <option value="50-100k" class="bg-white">R$ 50.000 - R$ 100.000</option>
+              <option value=">100k" class="bg-white">Acima de R$ 100.000</option>
+            </select>
+          </div>
+          
+          <button 
+            type="submit"
+            class="w-full px-10 py-5 btn-primary rounded-full text-base mt-8"
+          >
+            Enviar Solicitação
+          </button>
+          
+          <p class="text-center text-xs text-secondary font-light">
+            Ao enviar, você concorda com nossos Termos de Uso e Política de Privacidade
+          </p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-elegant py-20 px-6 bg-darker">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-12 mb-16">
+        <div>
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="logo-symbol" style="width: 24px; height: 24px; border-radius: 3px;"></div>
+            <span class="text-lg font-medium text-primary">FluxoPay</span>
+          </div>
+          <p class="text-sm text-secondary font-light leading-relaxed">
+            Conversão inteligente de stablecoins para profissionais.
+          </p>
+        </div>
+        
+        <div>
+          <h4 class="text-xs font-medium uppercase tracking-wider text-secondary mb-4">Produto</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#solucao" class="text-secondary hover:text-primary font-light transition">Solução</a></li>
+            <li><a href="#tecnologia" class="text-secondary hover:text-primary font-light transition">Tecnologia</a></li>
+            <li><a href="#acesso" class="text-secondary hover:text-primary font-light transition">Beta</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-xs font-medium uppercase tracking-wider text-secondary mb-4">Recursos</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#" class="text-secondary hover:text-primary font-light transition">Documentação</a></li>
+            <li><a href="#" class="text-secondary hover:text-primary font-light transition">Status</a></li>
+            <li><a href="#" class="text-secondary hover:text-primary font-light transition">API</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-xs font-medium uppercase tracking-wider text-secondary mb-4">Legal</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#" class="text-secondary hover:text-primary font-light transition">Termos</a></li>
+            <li><a href="#" class="text-secondary hover:text-primary font-light transition">Privacidade</a></li>
+            <li><a href="#" class="text-secondary hover:text-primary font-light transition">Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-elegant pt-8">
+        <p class="text-sm text-secondary font-light text-center">&copy; 2025 FluxoPay. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts Completos -->
+  <script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Form submission
+    document.getElementById('betaForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(this);
+      const data = {
+        name: formData.get('name'),
+        email: formData.get('email'),
+        profile: formData.get('profile'),
+        volume: formData.get('volume'),
+        timestamp: new Date().toISOString()
+      };
+      
+      console.log('Nova solicitação:', data);
+      
+      // Aqui você pode integrar com seu backend:
+      // fetch('/api/beta/signup', {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify(data)
+      // });
+      
+      const btn = this.querySelector('button[type="submit"]');
+      const originalText = btn.textContent;
+      btn.textContent = 'Enviando...';
+      btn.disabled = true;
+      
+      setTimeout(() => {
+        btn.textContent = '✓ Solicitação Recebida';
+        btn.style.background = '#22c55e';
+        
+        setTimeout(() => {
+          this.reset();
+          btn.textContent = originalText;
+          btn.disabled = false;
+          btn.style.background = '';
+          
+          // Atualizar contador de vagas
+          const vagasEl = document.getElementById('vagas');
+          const currentText = vagasEl.textContent;
+          const currentNumber = parseInt(currentText.match(/\d+/)[0]);
+          const newNumber = Math.max(0, currentNumber - 1);
+          vagasEl.textContent = `${newNumber} vagas disponíveis`;
+        }, 3000);
+      }, 2000);
+    });
+
+    // Animação no scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.stat-card, .glass-light').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'all 0.6s ease-out';
+      observer.observe(el);
+    });
+
+    // Contador de vagas animado (simulação)
+    let vagasRestantes = 47;
+    setInterval(() => {
+      if (Math.random() > 0.7 && vagasRestantes > 10) {
+        vagasRestantes--;
+        document.getElementById('vagas').textContent = `${vagasRestantes} vagas disponíveis`;
+      }
+    }, 30000); // A cada 30 segundos
+
+    // Smooth scroll para navegação
+    window.addEventListener('scroll', function() {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 100) {
+        nav.style.background = 'rgba(248, 247, 244, 0.95)';
+      } else {
+        nav.style.background = 'rgba(248, 247, 244, 0.8)';
+      }
+    });
+
+    // Analytics placeholder (integrar com Google Analytics ou similar)
+    console.log('FluxoPay Landing Page v1.0 carregada');
+    console.log('Para integrar analytics, adicione seu tracking ID');
+  </script>
+</body>
+
+</html>
